@@ -1,0 +1,72 @@
+-- Tenacious Techies MySQL Schema (Compatible with MySQL 8+ and SQLite)
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'admin',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS services (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(120) NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  short_description TEXT NOT NULL,
+  full_description TEXT NOT NULL,
+  features_json TEXT NOT NULL,
+  icon_key VARCHAR(50) NOT NULL DEFAULT 'website',
+  accent VARCHAR(30) NOT NULL DEFAULT 'blue',
+  sort_order INT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS portfolio_projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  category VARCHAR(120) NOT NULL,
+  demo_label VARCHAR(120) NOT NULL DEFAULT 'Demo Project',
+  summary TEXT NOT NULL,
+  architecture_notes TEXT NOT NULL,
+  tech_stack_json TEXT NOT NULL,
+  image_url VARCHAR(500) NOT NULL DEFAULT '',
+  preview_type VARCHAR(50) NOT NULL DEFAULT 'webapp-ui',
+  sort_order INT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS contact_inquiries (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(180) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(60) DEFAULT '',
+  company_name VARCHAR(180) DEFAULT '',
+  service_required VARCHAR(180) NOT NULL,
+  project_details VARCHAR(255) DEFAULT '',
+  message TEXT NOT NULL,
+  status VARCHAR(50) NOT NULL DEFAULT 'New',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS career_inquiries (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(180) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(60) DEFAULT '',
+  track VARCHAR(150) NOT NULL,
+  experience_level VARCHAR(120) NOT NULL,
+  portfolio_url VARCHAR(500) DEFAULT '',
+  message TEXT NOT NULL,
+  status VARCHAR(50) NOT NULL DEFAULT 'New',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS testimonials (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  client_name VARCHAR(180) NOT NULL,
+  company_name VARCHAR(180) NOT NULL,
+  feedback TEXT NOT NULL,
+  rating INT NOT NULL DEFAULT 5,
+  is_placeholder TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
